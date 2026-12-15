@@ -17,6 +17,7 @@ const related = [
   ["Patient services", "Visa letters, hotels near the campus, interpreters and follow-up.", "/patient-services"],
   ["Medical visa", "The hospital letter supports the application. It is not the visa.", "/medical-visa-india"],
   ["Treatments", "Open a department and a guide before you send reports.", "/treatments"],
+  ["Plan the trip", "A 10-step checklist from sending reports to follow-up at home.", "/blog/plan-treatment-in-india-from-abroad"],
 ];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

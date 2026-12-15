@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/ui/accordion";
@@ -27,6 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <article className="mx-auto w-full max-w-6xl px-4 py-10">
         <h1 className="max-w-3xl text-balance">Frequently asked questions</h1>
         <div className="mt-6 max-w-3xl"><FaqList items={[...masterFaqs]} /></div>
+        <p className="mt-8 max-w-3xl">For the full sequence, from reports to the flight home, read <Link className="text-primary-ink underline" href="/blog/plan-treatment-in-india-from-abroad">how to plan treatment in India from abroad</Link>.</p>
       </article>
     </>
   );

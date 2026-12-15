@@ -110,6 +110,9 @@ async function SpecialtyPage({ params }: SpecialtyParams) {
             <li key={item} className="rounded-2xl border border-border bg-card p-4 text-sm">{item}</li>
           ))}
         </ul>
+        {slug === "nephrology" ? (
+          <p className="mt-6 max-w-3xl">A transplant is a separate legal pathway. Read the <Link className="text-primary-ink underline" href="/blog/kidney-transplant-india-foreign-patients-donor-rules">donor rules for foreign patients</Link> before anyone looks for a donor.</p>
+        ) : null}
 
         {featured.length > 0 ? (
           <section className="mt-12">

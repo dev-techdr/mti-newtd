@@ -7,9 +7,10 @@ import { Link } from "@/i18n/navigation";
 import { Byline } from "@/components/seo/AnswerBox";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getArticle, getArticles } from "@/lib/articles";
+import { articleFaqs, getArticle, getArticles } from "@/lib/articles";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { faqList } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { priceMdx, PriceText } from "@/components/ui/PriceText";
 import { formatUpdated, readingMinutes } from "@/lib/utils";
@@ -78,10 +79,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const article = await getArticle(slug);
   if (!article) return {};
+  const title = article.metaTitle
+    || (article.title.length > 60 ? `${article.title.slice(0, 48)} | TechDr` : `${article.title} | TechDr`.slice(0, 60));
   return pageMetadata({
     locale,
     path: `/blog/${slug}`,
-    title: article.title.length > 60 ? `${article.title.slice(0, 48)} | TechDr` : `${article.title} | TechDr`.slice(0, 60),
+    title,
     description: article.description,
     type: "article",
   });
@@ -107,20 +110,31 @@ async function ArticlePage({ params }: ArticleParams) {
   const related = articles.filter((item) => item.slug !== article.slug && item.category === article.category).slice(0, 3);
   const url = absoluteUrl(locale, `/blog/${slug}`);
   const minutes = readingMinutes(article.content);
+  const faqs = articleFaqs(article.content);
+  const reviewed = article.reviewer && article.registration;
+  const articleLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    datePublished: article.date,
+    dateModified: article.updated,
+    author: { "@type": "Organization", name: "TechDr Editorial Team" },
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    mainEntityOfPage: url,
+    description: article.description,
+  };
+  if (reviewed) {
+    articleLd.reviewedBy = {
+      "@type": "Person",
+      name: article.reviewer,
+      identifier: article.registration,
+    };
+  }
 
   return (
     <>
-      <JsonLd data={{
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: article.title,
-        datePublished: article.date,
-        dateModified: article.updated,
-        author: { "@type": "Organization", name: "TechDr Editorial Team" },
-        publisher: { "@type": "Organization", name: site.name, url: site.url },
-        mainEntityOfPage: url,
-        description: article.description,
-      }} />
+      <JsonLd data={articleLd} />
+      {faqs.length ? <JsonLd data={{ "@context": "https://schema.org", ...faqList(faqs) }} /> : null}
       <Breadcrumbs locale={locale} items={[{ name: "Guides", path: "/blog" }, { name: article.title, path: `/blog/${slug}` }]} />
       <PriceText>
       <article className="mx-auto grid w-full max-w-6xl items-start gap-10 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
@@ -137,7 +151,11 @@ async function ArticlePage({ params }: ArticleParams) {
           <div className="richtext">
             <MDXRemote source={withQuickAnswer(article.content)} components={{ ...priceMdx, h2: GuideHeading, QuickAnswer }} />
           </div>
-          <Byline locale={locale} updated={article.updated} />
+          <Byline
+            locale={locale}
+            updated={article.updated}
+            note={reviewed ? `Medically reviewed by ${article.reviewer} (registration no. ${article.registration}) · Last updated ${formatUpdated(article.updated, locale)}` : undefined}
+          />
           {related.length ? (
             <section className="mt-10 border-t border-border pt-8">
               <h2 className="blog-kicker" style={{ fontSize: "1.35rem", lineHeight: 1.3 }}>More in {article.category}</h2>

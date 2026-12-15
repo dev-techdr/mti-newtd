@@ -44,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         {directoryIntro.map((paragraph) => (
           <p key={paragraph} className="mt-4 max-w-3xl">{paragraph}</p>
         ))}
+        <p className="mt-4 max-w-3xl">If you do not speak English, ask for an interpreter before you travel. See <Link className="text-primary-ink underline" href="/blog/interpreter-language-help-hospitals-india">interpreters and language help in Indian hospitals</Link>.</p>
         <h2 className="mt-10">Countries</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {patientCountries.map((record) => (

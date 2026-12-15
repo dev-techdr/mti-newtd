@@ -363,10 +363,15 @@ export function treatmentModel(procedure: Procedure): PageModel {
       ? `Across ${procedure.dataBox.cases} cases TechDr coordinated in ${procedure.dataBox.period}, the median written quote for ${name} was ${procedure.dataBox.medianQuote} and the median stay in India was ${procedure.dataBox.medianStay}.`
       : undefined,
     journeys: (procedure.journeys ?? []).filter((item) => item.consentOnFile),
-    related: procedure.related.flatMap((slug) => {
-      const item = getProcedure(slug);
-      return item ? [{ href: procedurePath(item), label: item.name }] : [];
-    }),
+    related: [
+      ...procedure.related.flatMap((slug) => {
+        const item = getProcedure(slug);
+        return item ? [{ href: procedurePath(item), label: item.name }] : [];
+      }),
+      ...(procedure.slug === "kidney-transplant"
+        ? [{ href: "/blog/kidney-transplant-india-foreign-patients-donor-rules", label: "Donor rules for foreign patients" }]
+        : []),
+    ],
   };
 }
 

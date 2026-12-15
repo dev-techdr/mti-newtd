@@ -34,6 +34,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <article className="mx-auto w-full max-w-6xl px-4 py-10">
         <h1 className="max-w-3xl text-balance">Patient services</h1>
         <p className="mt-4 max-w-3xl">The clinical plan is the centre of the trip. These services exist so the clinical plan is not undone by a visa, a hotel on the wrong side of the city, or a consent form you could not read.</p>
+        <p className="mt-4 max-w-3xl">For the nights before admission and after discharge, read <Link className="text-primary-ink underline" href="/blog/where-to-stay-during-treatment-in-india">where to stay during treatment in India</Link>.</p>
         <section className="mt-10">
           <h2>Transfers and care where you stay</h2>
           <p className="mt-3 max-w-3xl">A hospital plan does not include the ambulance or a nurse at the hotel unless the written quote says so. TechDr arranges ground transfers and home care separately, through licensed providers.</p>

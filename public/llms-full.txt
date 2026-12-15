@@ -42,6 +42,15 @@
 - Blog: https://medicaltourism.techdr.in/blog
 - Full version of this file: https://medicaltourism.techdr.in/llms-full.txt
 
+## Patient guides
+
+- https://medicaltourism.techdr.in/blog/plan-treatment-in-india-from-abroad — A 10-step checklist for international patients: reports, written opinions, the e-Medical visa, a stay near the hospital and the flight home.
+- https://medicaltourism.techdr.in/blog/kidney-transplant-india-foreign-patients-donor-rules — Who can donate a kidney to a foreign patient in India, and which approvals (Form 21 and the Authorisation Committee) come before surgery.
+- https://medicaltourism.techdr.in/blog/how-long-to-stay-in-india-for-treatment — Why the trip is longer than the hospital stay, with usual total stays for common procedures and what decides the flight home.
+- https://medicaltourism.techdr.in/blog/where-to-stay-during-treatment-in-india — How to choose a guest house, serviced apartment or hotel near the hospital, and what to check before booking.
+- https://medicaltourism.techdr.in/blog/interpreter-language-help-hospitals-india — How patients who do not speak English get interpreters in Indian hospitals, including Arabic, French and Russian.
+- https://medicaltourism.techdr.in/blog/questions-to-ask-before-surgery-in-india — Twenty questions to ask the hospital, the surgeon and a facilitator before travelling to India for surgery.
+
 ## Indicative costs in USD for 2026
 
 - Knee replacement (single): India USD 4,500–7,000; USA USD 35,000–50,000; UK USD 18,000–25,000. (published guide) Cost page: https://medicaltourism.techdr.in/cost/knee-replacement-cost-in-india

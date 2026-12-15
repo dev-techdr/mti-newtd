@@ -379,6 +379,93 @@ const allPosts = [
     category: "Recovery",
     excerpt: "Cabin bag, not the hold: operation note, implant stickers, and the medicine chart.",
   },
+  {
+    slug: "plan-treatment-in-india-from-abroad",
+    title: "How to plan medical treatment in India from abroad: a 10-step checklist",
+    description:
+      "A step-by-step checklist for international patients: send reports, compare written opinions, get your medical visa, plan your stay and fly home safely.",
+    date: "2026-12-15",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "Send reports, compare written opinions, then plan the visa, the stay and the flight home.",
+  },
+  {
+    slug: "kidney-transplant-india-foreign-patients-donor-rules",
+    title: "Kidney transplant in India for foreign patients: donor rules and approvals",
+    description:
+      "Who can donate a kidney to a foreign patient in India, which approvals you need (Form 21, Authorisation Committee) and how to prepare before you travel.",
+    date: "2026-12-14",
+    updated: "2026-12-15",
+    category: "Transplants",
+    excerpt: "A near relative, Form 21 from the embassy, and committee approval. A paid donor is refused.",
+  },
+  {
+    slug: "how-long-to-stay-in-india-for-treatment",
+    title: "How long do you need to stay in India for treatment?",
+    description:
+      "Your trip to India is longer than your hospital stay. See typical total stays for common procedures and what decides when you can fly home.",
+    date: "2026-12-13",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "Count tests, the admission and the check-ups after discharge, not only the nights in a bed.",
+  },
+  {
+    slug: "where-to-stay-during-treatment-in-india",
+    title: "Where to stay in India during medical treatment",
+    description:
+      "Guest houses, serviced apartments or hotels near the hospital? How to choose a place to stay during treatment in India, and what to check before you book.",
+    date: "2026-12-12",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "Stay close enough for dressings and check-ups. A kitchen matters once the stay is longer than a week.",
+  },
+  {
+    slug: "interpreter-language-help-hospitals-india",
+    title: "Interpreters and language help in Indian hospitals",
+    description:
+      "Don't speak English? How international patients get interpreters in Indian hospitals for Arabic, French, Russian, Bengali, Swahili and other languages.",
+    date: "2026-12-11",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "Ask in writing for an interpreter at consent and discharge, not only at the front desk.",
+  },
+  {
+    slug: "questions-to-ask-before-surgery-in-india",
+    title: "20 questions to ask before surgery in India",
+    description:
+      "What to ask the hospital, the surgeon and your facilitator before you travel to India for surgery: the plan, the risks, the estimate, recovery and follow-up.",
+    date: "2026-12-10",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "Get the plan, the risks, the inclusions and the follow-up in writing before you pay.",
+  },
+] as const;
+
+export const patientGuides = [
+  {
+    slug: "plan-treatment-in-india-from-abroad",
+    summary: "A 10-step checklist for international patients: reports, written opinions, the e-Medical visa, a stay near the hospital and the flight home.",
+  },
+  {
+    slug: "kidney-transplant-india-foreign-patients-donor-rules",
+    summary: "Who can donate a kidney to a foreign patient in India, and which approvals (Form 21 and the Authorisation Committee) come before surgery.",
+  },
+  {
+    slug: "how-long-to-stay-in-india-for-treatment",
+    summary: "Why the trip is longer than the hospital stay, with usual total stays for common procedures and what decides the flight home.",
+  },
+  {
+    slug: "where-to-stay-during-treatment-in-india",
+    summary: "How to choose a guest house, serviced apartment or hotel near the hospital, and what to check before booking.",
+  },
+  {
+    slug: "interpreter-language-help-hospitals-india",
+    summary: "How patients who do not speak English get interpreters in Indian hospitals, including Arabic, French and Russian.",
+  },
+  {
+    slug: "questions-to-ask-before-surgery-in-india",
+    summary: "Twenty questions to ask the hospital, the surgeon and a facilitator before travelling to India for surgery.",
+  },
 ] as const;
 
 const retiredBlogPosts = [

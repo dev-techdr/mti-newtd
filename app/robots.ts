@@ -4,13 +4,19 @@ import { site } from "@/lib/site";
 const bots = [
   "Googlebot",
   "Bingbot",
+  "Google-Extended",
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
   "PerplexityBot",
+  "Perplexity-User",
   "ClaudeBot",
-  "Google-Extended",
+  "Claude-SearchBot",
+  "Claude-User",
   "Applebot",
+  "Applebot-Extended",
+  "CCBot",
+  "Meta-ExternalAgent",
 ];
 
 const disallow = ["/api/", "/thank-you"];

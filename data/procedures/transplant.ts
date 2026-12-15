@@ -54,7 +54,7 @@ export const transplantProcedures: Procedure[] = [
       { question: "Is the success rate the same for every centre?", answer: "No. Ask for that unit’s audited graft survival and infection data. A national average is not a promise for your case." },
     ],
     related: ["liver-transplant", "heart-bypass-surgery"],
-    articles: ["kidney-transplant-cost-india", "liver-transplant-donor-rules"],
+    articles: ["kidney-transplant-india-foreign-patients-donor-rules", "liver-transplant-donor-rules"],
     howPerformed: "The donor kidney is implanted in the recipient’s lower abdomen and connected to blood vessels and the bladder. The donor operation is a separate surgery.",
     followup: "Frequent blood tests early, then a nephrologist at home. Fever or a sharp drop in urine is urgent. Never stop immunosuppression because you feel well.",
     procedureType: "SurgicalProcedure",

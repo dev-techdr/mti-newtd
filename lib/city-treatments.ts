@@ -1,5 +1,5 @@
 import { assistanceLlmsSection } from "@/data/assistance";
-import { posts } from "@/data/blog";
+import { patientGuides, posts } from "@/data/blog";
 import { cityComboIndexable } from "@/data/city-unique";
 import { cities, cityPath, treatmentCities, type City } from "@/data/cities";
 import { getCost, moneyRange } from "@/data/costs";
@@ -157,9 +157,20 @@ ${treatments}
 
 ${assistanceLlmsSection()}
 
+## Patient guides
+
+${patientGuides
+  .map((guide) => {
+    const post = posts.find((item) => item.slug === guide.slug);
+    const title = post?.title ?? guide.slug;
+    return `- [${title}](${absoluteUrl("en", `/blog/${guide.slug}`)}): ${guide.summary}`;
+  })
+  .join("\n")}
+
 ## Guides
 
 ${posts
+  .filter((post) => !patientGuides.some((guide) => guide.slug === post.slug))
   .map((post) => `- [${post.title}](${absoluteUrl("en", `/blog/${post.slug}`)}): ${post.description}`)
   .join("\n")}
 
