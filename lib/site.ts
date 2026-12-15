@@ -25,6 +25,8 @@ export const legal = {
 export const positioning =
   "TechDr Medical Tourism helps international patients plan treatment in India, with a free written opinion, an itemised estimate within 48 hours of complete reports, and support for the visa letter, travel and stay. TechDr is a facilitator, not a hospital.";
 
+export const metaPixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID || "274251915068218").replace(/\D/g, "");
+
 export const site = {
   name: "TechDr Medical Tourism",
   entity: `${legal.entity}, trading as ${legal.tradeName}`,

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Script from "next/script";
 import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "@/i18n/navigation";
 import { whatsappHref } from "@/lib/site";
 
 const ukWhatsapp = whatsappHref(
@@ -41,12 +41,10 @@ function campaignFields() {
   return saved;
 }
 
-function enquiryText(fields: { procedure: string; timeframe: string; budget: string; diagnosis: string; notes: string }) {
+function enquiryText(fields: { procedure: string; timeframe: string; notes: string }) {
   const lines = [
     fields.procedure ? `Treatment of interest: ${fields.procedure}` : "",
     fields.timeframe ? `Timing: ${fields.timeframe}` : "",
-    fields.budget ? `Funding: ${fields.budget}` : "",
-    fields.diagnosis ? `Diagnosis received: ${fields.diagnosis}` : "",
     fields.notes,
   ].filter(Boolean);
   const text = lines.join("\n").slice(0, 2000);
@@ -63,8 +61,7 @@ function trackLead(treatment: string) {
   win.fbq?.("track", "Lead", { content_name: treatment, content_category: "hip-knee" });
 }
 
-export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turnstileSiteKey: string }) {
-  const pixel = pixelId.replace(/\D/g, "");
+export function UkLanding({ turnstileSiteKey }: { turnstileSiteKey: string }) {
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
   const [fileHint, setFileHint] = useState("PDF, JPG or PNG · Maximum 10 MB per file.");
@@ -133,8 +130,6 @@ export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turn
       enquiryText({
         procedure,
         timeframe: read("timeframe"),
-        budget: read("budget"),
-        diagnosis: read("diagnosis"),
         notes: read("notes"),
       }),
     );
@@ -170,11 +165,6 @@ export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turn
   return (
     <div className="uk-ads">
       <style>{css}</style>
-      {pixel ? (
-        <Script id="uk-meta-pixel" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixel}');fbq('track','PageView');`}
-        </Script>
-      ) : null}
       <div className="topbar">
         <div className="wrap">
           <span>INTERNATIONAL PATIENT SERVICES · INDIA</span>
@@ -289,6 +279,134 @@ export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turn
           </div>
         </div>
 
+        <section className="form-section" id="estimate">
+          <div className="wrap form-shell">
+            <aside className="form-intro">
+              <div className="kicker">Start your enquiry</div>
+              <h2>Request a hip or knee replacement estimate.</h2>
+              <p>Share a few details so our international patient team can guide the next steps.</p>
+              <ul className="perks">
+                <li>
+                  <span aria-hidden="true">✈</span>
+                  <div>
+                    <strong>Flight tickets</strong>
+                    <small>Included</small>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">🚐</span>
+                  <div>
+                    <strong>Airport pickup and drop</strong>
+                    <small>In India</small>
+                  </div>
+                </li>
+                <li>
+                  <span aria-hidden="true">🏨</span>
+                  <div>
+                    <strong>Stay in India</strong>
+                    <small>Included</small>
+                  </div>
+                </li>
+              </ul>
+              <p className="emergency">Not for emergencies. Contact local emergency services or your current clinician if you need urgent care.</p>
+            </aside>
+            <div className="form-card">
+              {done ? (
+                <div className="form-message show info" role="status">
+                  Thank you. Your enquiry has been submitted. A coordinator will contact you about the next steps.
+                </div>
+              ) : (
+                <>
+                  <h3>Your treatment enquiry</h3>
+                  <p>Fields marked * are required. Uploads are limited to PDF, JPG and PNG files up to 10 MB each.</p>
+                  <form id="leadForm" onSubmit={onSubmit}>
+                    <div className="fields">
+                      <div className="field">
+                        <label htmlFor="fullName">Full name *</label>
+                        <input id="fullName" name="fullName" autoComplete="name" minLength={2} maxLength={80} required />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="email">Email address *</label>
+                        <input id="email" name="email" type="email" autoComplete="email" maxLength={120} required />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="phone">UK phone number *</label>
+                        <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" minLength={6} maxLength={40} placeholder="+44" required />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="country">Country of residence *</label>
+                        <select id="country" name="country" required defaultValue="United Kingdom">
+                          <option value="United Kingdom">United Kingdom</option>
+                          <option>Ireland</option>
+                          <option>Other</option>
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="procedure">Treatment of interest *</label>
+                        <select id="procedure" name="procedure" required defaultValue="">
+                          <option value="">Please select</option>
+                          <option>Hip replacement</option>
+                          <option>Knee replacement</option>
+                          <option>Both hip and knee</option>
+                          <option>Not sure / need guidance</option>
+                        </select>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="timeframe">When are you considering treatment?</label>
+                        <select id="timeframe" name="timeframe" defaultValue="">
+                          <option value="">Please select</option>
+                          <option>As soon as medically suitable</option>
+                          <option>Within 1–3 months</option>
+                          <option>Within 3–6 months</option>
+                          <option>Just researching</option>
+                        </select>
+                      </div>
+                      <div className="field full">
+                        <label htmlFor="notes">Briefly describe your condition (optional)</label>
+                        <textarea
+                          id="notes"
+                          name="notes"
+                          maxLength={1500}
+                          placeholder="For example: which joint is affected, diagnosis, previous treatment or questions. Please avoid including unnecessary sensitive details."
+                        />
+                      </div>
+                      <div className="field full">
+                        <label htmlFor="reports">Upload medical reports (optional)</label>
+                        <input id="reports" name="reports" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={(event) => onFiles(event.target.files)} />
+                        <span className="hint" id="fileHint" style={hintError ? { color: "#a33" } : undefined}>
+                          {fileHint}
+                        </span>
+                      </div>
+                      <div className="field full">
+                        <label className="check">
+                          <input type="checkbox" id="consent" name="consent" required />
+                          <span>
+                            I agree that TechDr may contact me about this enquiry and handle the information I submit in accordance with its{" "}
+                            <Link href="/privacy-policy">privacy notice</Link>. *
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                    <p className="hp" aria-hidden="true">
+                      <input name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
+                    </p>
+                    {turnstileSiteKey ? <div className="cf-turnstile" data-sitekey={turnstileSiteKey} /> : null}
+                    <button className="btn navy" type="submit" disabled={pending}>
+                      {pending ? "Submitting…" : "Submit treatment enquiry"} {!pending ? <span aria-hidden="true"> →</span> : null}
+                    </button>
+                    {message ? (
+                      <div id="formMessage" className={`form-message show ${messageError ? "error" : "info"}`} role="status" aria-live="polite">
+                        {message}
+                      </div>
+                    ) : null}
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+
+
         <section id="why-india">
           <div className="wrap">
             <div className="section-head">
@@ -390,137 +508,6 @@ export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turn
           </div>
         </section>
 
-        <section className="form-section" id="estimate">
-          <div className="wrap form-shell">
-            <aside className="form-intro">
-              <div className="kicker" style={{ color: "#8de0df" }}>
-                Start your enquiry
-              </div>
-              <h2>Request a hip or knee replacement estimate.</h2>
-              <p>Share a few details so our international patient team can understand your enquiry and guide you through the next steps.</p>
-              <ul>
-                <li>Flight tickets included</li>
-                <li>Airport pickup and drop in India</li>
-                <li>Stay in India included</li>
-              </ul>
-              <p className="emergency">
-                Please do not use this form for emergencies. Contact local emergency services or your current treating clinician if you need urgent medical care.
-              </p>
-            </aside>
-            <div className="form-card">
-              {done ? (
-                <div className="form-message show info" role="status">
-                  Thank you. Your enquiry has been submitted. A coordinator will contact you about the next steps.
-                </div>
-              ) : (
-                <>
-                  <h3>Your treatment enquiry</h3>
-                  <p>Fields marked * are required. Uploads are limited to PDF, JPG and PNG files up to 10 MB each.</p>
-                  <form id="leadForm" onSubmit={onSubmit}>
-                    <div className="fields">
-                      <div className="field">
-                        <label htmlFor="fullName">Full name *</label>
-                        <input id="fullName" name="fullName" autoComplete="name" minLength={2} maxLength={80} required />
-                      </div>
-                      <div className="field">
-                        <label htmlFor="email">Email address *</label>
-                        <input id="email" name="email" type="email" autoComplete="email" maxLength={120} required />
-                      </div>
-                      <div className="field">
-                        <label htmlFor="phone">UK phone number *</label>
-                        <input id="phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" minLength={6} maxLength={40} placeholder="+44" required />
-                      </div>
-                      <div className="field">
-                        <label htmlFor="country">Country of residence *</label>
-                        <select id="country" name="country" required defaultValue="United Kingdom">
-                          <option value="United Kingdom">United Kingdom</option>
-                          <option>Ireland</option>
-                          <option>Other</option>
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="procedure">Treatment of interest *</label>
-                        <select id="procedure" name="procedure" required defaultValue="">
-                          <option value="">Please select</option>
-                          <option>Hip replacement</option>
-                          <option>Knee replacement</option>
-                          <option>Both hip and knee</option>
-                          <option>Not sure / need guidance</option>
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="timeframe">When are you considering treatment?</label>
-                        <select id="timeframe" name="timeframe" defaultValue="">
-                          <option value="">Please select</option>
-                          <option>As soon as medically suitable</option>
-                          <option>Within 1–3 months</option>
-                          <option>Within 3–6 months</option>
-                          <option>Just researching</option>
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="budget">How do you plan to fund treatment?</label>
-                        <select id="budget" name="budget" defaultValue="">
-                          <option value="">Please select</option>
-                          <option>Self-funded</option>
-                          <option>Private medical insurance (subject to coverage)</option>
-                          <option>Not yet decided</option>
-                        </select>
-                      </div>
-                      <div className="field">
-                        <label htmlFor="diagnosis">Have you received a diagnosis?</label>
-                        <select id="diagnosis" name="diagnosis" defaultValue="">
-                          <option value="">Please select</option>
-                          <option>Yes</option>
-                          <option>No</option>
-                          <option>Awaiting further assessment</option>
-                        </select>
-                      </div>
-                      <div className="field full">
-                        <label htmlFor="notes">Briefly describe your condition (optional)</label>
-                        <textarea
-                          id="notes"
-                          name="notes"
-                          maxLength={1500}
-                          placeholder="For example: which joint is affected, diagnosis, previous treatment or questions. Please avoid including unnecessary sensitive details."
-                        />
-                      </div>
-                      <div className="field full">
-                        <label htmlFor="reports">Upload medical reports (optional)</label>
-                        <input id="reports" name="reports" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple onChange={(event) => onFiles(event.target.files)} />
-                        <span className="hint" id="fileHint" style={hintError ? { color: "#a33" } : undefined}>
-                          {fileHint}
-                        </span>
-                      </div>
-                      <div className="field full">
-                        <label className="check">
-                          <input type="checkbox" id="consent" name="consent" required />
-                          <span>
-                            I agree that TechDr may contact me about this enquiry and handle the information I submit in accordance with its{" "}
-                            <a href="/privacy-policy">privacy notice</a>. *
-                          </span>
-                        </label>
-                      </div>
-                    </div>
-                    <p className="hp" aria-hidden="true">
-                      <input name="hp_field" tabIndex={-1} autoComplete="off" defaultValue="" />
-                    </p>
-                    {turnstileSiteKey ? <div className="cf-turnstile" data-sitekey={turnstileSiteKey} /> : null}
-                    <button className="btn navy" type="submit" disabled={pending}>
-                      {pending ? "Submitting…" : "Submit treatment enquiry"} {!pending ? <span aria-hidden="true"> →</span> : null}
-                    </button>
-                    {message ? (
-                      <div id="formMessage" className={`form-message show ${messageError ? "error" : "info"}`} role="status" aria-live="polite">
-                        {message}
-                      </div>
-                    ) : null}
-                  </form>
-                </>
-              )}
-            </div>
-          </div>
-        </section>
-
         <section id="faq">
           <div className="wrap">
             <div className="section-head">
@@ -563,8 +550,8 @@ export function UkLanding({ pixelId, turnstileSiteKey }: { pixelId: string; turn
               <a href="https://medicaltourism.techdr.in/" target="_blank" rel="noopener">
                 Main website
               </a>
-              <a href="/privacy-policy">Privacy notice</a>
-              <a href="/terms">Terms</a>
+              <Link href="/privacy-policy">Privacy notice</Link>
+              <Link href="/terms">Terms</Link>
               <a href={ukWhatsapp} target="_blank" rel="noopener">
                 WhatsApp
               </a>
@@ -668,13 +655,18 @@ html.uk-page,html.uk-page body{background:#f7f9fc;color:#172b45}
 .uk-ads .tick{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e2f2f1;color:#087d80;font-weight:900}
 .uk-ads .cost-point strong{display:block;color:var(--navy);margin-bottom:3px}
 .uk-ads .cost-point span{font-size:13px;color:var(--muted)}
-.uk-ads .form-section{background:linear-gradient(135deg,#eaf3f9,#f8fbfd)}
-.uk-ads .form-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
-.uk-ads .form-intro{background:var(--navy);color:#fff;border-radius:24px;padding:30px;position:sticky;top:105px}
-.uk-ads .form-intro h2{font-size:32px;line-height:1.1;margin:12px 0}
-.uk-ads .form-intro p{color:#d0deea;font-size:14px}
-.uk-ads .form-intro ul{padding-left:18px;color:#e4edf5;font-size:13px}
-.uk-ads .emergency{font-size:11px;color:#a9bdcf}
+.uk-ads .form-section{background:linear-gradient(135deg,#eaf3f9,#f8fbfd);padding:28px 0 56px}
+.uk-ads .form-shell{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px;align-items:start}
+.uk-ads .form-intro{background:linear-gradient(165deg,#0b2342,#164d78);color:#fff;border-radius:24px;padding:22px;position:sticky;top:92px}
+.uk-ads .form-intro .kicker{color:#8de0df}
+.uk-ads .form-intro h2{font-size:28px;line-height:1.12;margin:10px 0 8px}
+.uk-ads .form-intro p{color:#d0deea;font-size:14px;margin:0}
+.uk-ads .perks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.uk-ads .perks li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px}
+.uk-ads .perks li>span{width:38px;height:38px;border-radius:11px;background:rgba(232,185,79,.2);display:grid;place-items:center;font-size:18px;flex:0 0 38px}
+.uk-ads .perks strong{display:block;font-size:14px;line-height:1.2}
+.uk-ads .perks small{display:block;margin-top:2px;color:#c9d8e7;font-size:12px}
+.uk-ads .emergency{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#a9bdcf;line-height:1.45}
 .uk-ads .form-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
 .uk-ads .form-card h3{color:var(--navy);font-size:23px;margin:0 0 5px}
 .uk-ads .form-card>p{color:var(--muted);font-size:13px;margin:0 0 23px}

@@ -15,9 +15,6 @@ export default async function UkAdsPage({ params }: { params: Promise<{ locale: 
   if (locale !== "en") notFound();
   setRequestLocale(locale);
   return (
-    <UkLanding
-      pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ""}
-      turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
-    />
+    <UkLanding turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
   );
 }
