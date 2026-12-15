@@ -90,13 +90,13 @@ async function CityPage({ params }: CityParams) {
       }} />
       <Breadcrumbs locale={locale} items={[{ name: "Cities", path: cityPath(treatmentCities()[0]) }, { name: city.searchName, path: cityPath(city) }]} />
       <article>
-        <section className="relative overflow-hidden border-b border-border">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <section className="relative z-20 border-b border-border">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
             <div className="mesh-blob -start-10 top-0 size-72 bg-primary/30" />
             <div className="mesh-blob mesh-blob-b end-0 top-16 size-56 bg-accent/20" />
           </div>
           <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(320px,460px)]">
-            <div>
+            <div className="relative z-10">
               <p className="text-sm font-semibold text-primary-ink">{city.airportCode} · India</p>
               <h1 className="mt-2 max-w-3xl">Medical treatment in {city.searchName} for International patients</h1>
               {city.searchName !== city.name ? <p className="mt-3 text-muted">Hospital letters for this city use the name {city.name}.</p> : null}

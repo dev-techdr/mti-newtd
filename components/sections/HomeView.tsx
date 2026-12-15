@@ -79,13 +79,13 @@ export function HomeView() {
     <PriceText>
     <>
       <JsonLd data={{ "@context": "https://schema.org", ...faqList([...homeFaqs]) }} />
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
+      <section className="relative z-20">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           <div className="mesh-blob -start-10 top-0 size-72 bg-primary/40" />
           <div className="mesh-blob mesh-blob-b end-0 top-24 size-64 bg-accent/30" />
         </div>
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pt-8 pb-16 lg:grid-cols-[1.15fr_0.85fr] lg:pt-12 lg:pb-24">
-          <div>
+          <div className="relative z-10">
             <p className="text-sm font-semibold text-primary-ink">TechDr Medical Tourism</p>
             <h1 className="mt-3 max-w-3xl text-balance leading-[1.18]">Affordable Treatment in India for International Patients</h1>
             <p className="mt-5 max-w-2xl text-lg text-muted">

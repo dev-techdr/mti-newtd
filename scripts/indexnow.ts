@@ -1,12 +1,12 @@
 /**
  * Ping IndexNow after a publish. Requires the site to be live and the key file
- * https://medicaltourism.techdr.in/techdrindexnow2026key.txt to be deployed.
+ * https://medicaltourism.techdr.in/91959a39509848ae91187afb49bce861.txt to be deployed.
  *
  * Usage: INDEXNOW_URLS="https://medicaltourism.techdr.in/treatments" npx tsx scripts/indexnow.ts
  */
 export {};
 
-const key = "techdrindexnow2026key";
+const key = "91959a39509848ae91187afb49bce861";
 const host = "medicaltourism.techdr.in";
 const urls = (process.env.INDEXNOW_URLS ?? "")
   .split(",")

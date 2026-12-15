@@ -15,7 +15,7 @@ export function TreatmentSearch({ items, initial = "" }: { items: Item[]; initia
   }, [items, query]);
 
   return (
-    <div className="relative">
+    <div className="relative z-30">
       <label className="sr-only" htmlFor="treatment-search">Search a treatment, condition or procedure</label>
       <input
         id="treatment-search"
@@ -33,7 +33,7 @@ export function TreatmentSearch({ items, initial = "" }: { items: Item[]; initia
         autoComplete="off"
       />
       {open ? (
-        <ul id="treatment-search-list" role="listbox" className="absolute z-20 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-border bg-card p-2 shadow-lg">
+        <ul id="treatment-search-list" role="listbox" className="absolute z-30 mt-2 max-h-80 w-full overflow-auto rounded-2xl border border-border bg-card p-2 shadow-lg">
           {matches.length === 0 ? <li className="px-3 py-2 text-sm text-muted">No matching treatment. Send a free quote and a case manager will guide you.</li> : null}
           {matches.map((item) => (
             <li key={item.href} role="option" aria-selected={false}>
