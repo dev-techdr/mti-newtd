@@ -6,6 +6,7 @@ import { catalogProcedures } from "./catalog";
 import { finalProcedures } from "./final";
 import { heartProcedures } from "./heart";
 import { moreProcedures } from "./more";
+import { priorityProcedures } from "./priority";
 import { primaryProcedures } from "./orthopedic";
 import { otherProcedures } from "./eyes";
 import { transplantProcedures } from "./transplant";
@@ -20,6 +21,7 @@ const published = [
   ...moreProcedures,
   ...finalProcedures,
   ...catalogProcedures,
+  ...priorityProcedures,
 ];
 
 const reservedSlugs = new Set(published.map((item) => item.slug));
@@ -512,7 +514,7 @@ for (const row of libraryRows) {
     continue;
   }
   const base = extra.slug ?? slugifyGuide(label);
-  if (!extra.slug && (reservedSlugs.has(base) || taken.has(base))) {
+  if (reservedSlugs.has(base) || (!extra.slug && taken.has(base))) {
     addEntries(specialties, label, base);
     continue;
   }

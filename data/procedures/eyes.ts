@@ -9,6 +9,7 @@ export const otherProcedures: Procedure[] = [
     specialty: "ivf-fertility",
     name: "IVF treatment",
     card: "IVF",
+    alsoKnownAs: ["IVF treatment in India", "in vitro fertilisation"],
     description:
       "One IVF cycle in India is typically USD 2,500–4,000 in 2026. Age, donor rules and what a cycle excludes matter as much as the starting price.",
     answer:

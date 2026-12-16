@@ -10,7 +10,7 @@ import { isLibraryProcedure, procedures } from "@/data/procedures";
 import { routing } from "@/i18n/routing";
 import { costModel } from "@/lib/page-model";
 import { guideGraph } from "@/lib/schema";
-import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageKeywords, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: procedure.description,
     index: !isLibraryProcedure(procedure.slug),
     translated: procedure.translated,
+    keywords: pageKeywords(`${procedure.name} cost`, procedure.alsoKnownAs ?? []),
   });
 }
 

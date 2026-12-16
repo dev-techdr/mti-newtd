@@ -23,6 +23,8 @@ const paths = [
   "/medical-disclaimer",
   "/editorial-policy",
   "/medical-review-team",
+  "/cost",
+  "/best-hospitals-in-india",
   ...(hasAnswerPages() ? ["/answers"] : []),
 ];
 

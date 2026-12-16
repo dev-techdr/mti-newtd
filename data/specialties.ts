@@ -489,6 +489,19 @@ export const specialties: Specialty[] = [
       { question: "How many sessions are included?", answer: "Only the number in the quote. Extra weeks cost more." },
     ],
   },
+  {
+    slug: "ayurveda",
+    name: "Ayurveda supportive care",
+    description: "Ayurveda stays in India for joint pain, back pain, stress and metabolic support. These pages do not promise a cure, and they do not replace surgery or prescribed medicines.",
+    answer: "Ayurveda at TechDr is supportive care with a planning range of a few hundred to about USD 2,200 for a short stay. It does not cure Parkinson’s disease, cancer, glaucoma or infertility, and it does not replace an operation a surgeon has said you need.",
+    intro: "People search for Ayurveda for arthritis, back pain, PCOD, diabetes, stress and neurological illness. The honest use is comfort, diet and therapy beside a medical plan. If the MRI, the eye pressure or the blood count says you need a hospital, that page is the one to read. A stay that asks you to stop insulin, blood thinners or epilepsy medicines is refused.",
+    focus: ["Support, not a cure", "Prescribed medicines continue", "Red-flag symptoms go to a hospital, not a retreat"],
+    faqs: [
+      { question: "Do you offer Ayurveda instead of surgery?", answer: "No. If a joint, a spine or a cancer needs an operation, that is a separate quote. Ayurveda does not replace it." },
+      { question: "Will medicines be stopped for a detox?", answer: "Not if stopping them is dangerous. Insulin, blood thinners, blood-pressure tablets and epilepsy drugs continue unless a doctor writes a change." },
+      { question: "Can a course cure a genetic or degenerative disease?", answer: "No. Muscular dystrophy, autism, cerebral palsy, retinitis pigmentosa and Parkinson’s disease are not reversed by a stay." },
+    ],
+  },
 ];
 
 export function getSpecialty(slug: string) {

@@ -168,6 +168,7 @@ export const finalProcedures: Procedure[] = [
     specialty: "pediatric-surgery",
     name: "Pediatric heart surgery",
     card: "Child heart surgery",
+    alsoKnownAs: ["pediatric cardiac surgery", "paediatric heart surgery cost"],
     description:
       "Pediatric heart surgery in India is a planning range of about USD 5,000–9,000 in 2026. The child’s exact defect, weight and ICU time decide the real quote.",
     answer:

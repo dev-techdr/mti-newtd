@@ -5,6 +5,7 @@ import { libraryProcedures, sameGuideLabel, sectionEntries } from "./library";
 import { moreProcedures } from "./more";
 import { primaryProcedures } from "./orthopedic";
 import { otherProcedures } from "./eyes";
+import { priorityProcedures } from "./priority";
 import { transplantProcedures } from "./transplant";
 import type { Procedure } from "./types";
 
@@ -29,6 +30,7 @@ export const procedures: Procedure[] = [
   ...moreProcedures,
   ...finalProcedures,
   ...catalogProcedures,
+  ...priorityProcedures,
   ...libraryProcedures,
 ].map(stamp);
 

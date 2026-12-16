@@ -16,7 +16,7 @@ import { guidesForSpecialty, procedurePath, type Procedure } from "@/data/proced
 import { getSpecialty, specialties } from "@/data/specialties";
 import { routing } from "@/i18n/routing";
 import { faqList } from "@/lib/schema";
-import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageKeywords, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type GuideCard = { key: string; label: string; procedure: Procedure };
@@ -56,6 +56,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: `/treatments/${slug}`,
     title: `${specialty.name} in India | TechDr`.slice(0, 60),
     description: specialty.description,
+    keywords: pageKeywords(specialty.name, specialty.focus),
   });
 }
 
@@ -85,7 +86,7 @@ async function SpecialtyPage({ params }: SpecialtyParams) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "MedicalWebPage", name: specialty.name, url, lastReviewed: site.updated },
+          { "@type": "MedicalWebPage", name: specialty.name, url, lastReviewed: site.updated, speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] } },
           { "@type": "ItemList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, url: absoluteUrl(locale, procedurePath(item.procedure)) })) },
           faqList(specialty.faqs),
         ],

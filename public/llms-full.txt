@@ -12,6 +12,10 @@
 - Registered address: Behind Sai Ram Theater, 13-1/37, Sai Ram Theater Road, Sai Puri Colony, Secunderabad, Medchal Malkajgiri, Telangana 500047
 - Content language: English. Navigation is also scaffolded for Arabic (RTL), French, Russian, and Bengali. Hindi-speaking coordinators are offered as a sixth support language.
 - Last updated: 15 October 2026
+- The live list of indexable treatment and cost guides, including cardiac devices, paediatric heart operations, spine operations, cancer drugs, Ayurveda support and country guides, is https://medicaltourism.techdr.in/llms.txt
+- Cost index: https://medicaltourism.techdr.in/cost
+- How a hospital is chosen: https://medicaltourism.techdr.in/best-hospitals-in-india
+- Ayurveda support, which does not replace surgery or prescribed medicines: https://medicaltourism.techdr.in/treatments/ayurveda
 - Every medical page states that the content is for information only and is not a substitute for professional medical advice, and that it was medically reviewed by the TechDr Medical Panel.
 - Prices are indicative starting estimates in USD. They are not a personal quote and not a promise of an outcome.
 - Paid organ donation is refused. Surrogacy arrangements are refused.

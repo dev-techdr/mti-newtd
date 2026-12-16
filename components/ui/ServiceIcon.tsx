@@ -29,6 +29,7 @@ const specialtyIcons: Record<string, string> = {
   dermatology: "dermatology.svg",
   "critical-care": "emergency.svg",
   "pain-rehabilitation": "003-spine-pain.svg",
+  ayurveda: "011-health-check.svg",
 };
 
 /** A closer organ drawing wins over the specialty icon. */

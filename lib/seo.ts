@@ -31,6 +31,28 @@ export function languageAlternates(path: string, translated: TranslatedFlags = u
   return languages;
 }
 
+export function pageKeywords(name: string, aliases: string[] = []) {
+  const phrases = [name, ...aliases].flatMap((phrase) => {
+    const text = phrase.trim();
+    if (!text) return [];
+    const lower = text.toLowerCase();
+    const next = [text];
+    if (!lower.includes("india")) next.push(`${text} in India`);
+    if (!lower.includes("cost")) next.push(`${text} cost in India`);
+    return next;
+  });
+  const seen = new Set<string>();
+  const keywords: string[] = [];
+  for (const phrase of phrases) {
+    const key = phrase.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    keywords.push(phrase);
+    if (keywords.length === 16) break;
+  }
+  return keywords;
+}
+
 export function pageMetadata({
   locale,
   path,
@@ -39,6 +61,7 @@ export function pageMetadata({
   type = "website",
   index = true,
   translated = untranslated,
+  keywords,
 }: {
   locale: string;
   path: string;
@@ -47,12 +70,14 @@ export function pageMetadata({
   type?: "website" | "article";
   index?: boolean;
   translated?: TranslatedFlags;
+  keywords?: string[];
 }): Metadata {
   const url = absoluteUrl(locale, path);
   const localeIndex = index && localeIsIndexable(locale, translated);
   return {
     title,
     description,
+    keywords,
     alternates: {
       canonical: index ? absoluteUrl(routing.defaultLocale, path) : url,
       ...(localeIndex ? { languages: languageAlternates(path, translated) } : {}),

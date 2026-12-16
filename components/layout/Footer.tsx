@@ -43,6 +43,9 @@ export async function Footer() {
               </li>
             ))}
             <li><Link className={link} href="/treatments">{t("allTreatments")}</Link></li>
+            <li><Link className={link} href="/treatments/ayurveda">Ayurveda</Link></li>
+            <li><Link className={link} href="/cost">Treatment costs</Link></li>
+            <li><Link className={link} href="/best-hospitals-in-india">Choosing a hospital</Link></li>
           </ul>
         </div>
         <div>

@@ -9,6 +9,7 @@ export const heartProcedures: Procedure[] = [
     specialty: "cardiology",
     name: "Heart bypass surgery",
     card: "Heart bypass",
+    alsoKnownAs: ["CABG", "coronary artery bypass grafting", "coronary bypass surgery", "open heart bypass surgery"],
     description:
       "Heart bypass (CABG) in India is typically USD 5,000–8,500 in 2026. See stay length, what a package includes, and how quotes differ from US and UK prices.",
     answer:
@@ -66,6 +67,7 @@ export const heartProcedures: Procedure[] = [
     specialty: "cardiology",
     name: "Angioplasty with one stent",
     card: "Angioplasty",
+    alsoKnownAs: ["PTCA", "percutaneous transluminal coronary angioplasty", "coronary stent"],
     description:
       "Angioplasty with one stent in India is about USD 3,500–5,500 in 2026. Learn how extra stents, ICU nights and drug-eluting stents change the quote.",
     answer:
@@ -123,6 +125,7 @@ export const heartProcedures: Procedure[] = [
     specialty: "cardiology",
     name: "Heart valve replacement",
     card: "Heart valve",
+    alsoKnownAs: ["aortic valve replacement", "mitral valve replacement", "AVR", "MVR"],
     description:
       "Heart valve replacement in India is typically USD 7,500–11,000 in 2026. Compare mechanical and tissue valves, warfarin needs, and stay before you book travel.",
     answer:

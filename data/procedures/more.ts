@@ -115,6 +115,7 @@ export const moreProcedures: Procedure[] = [
     specialty: "oncology",
     name: "Breast cancer surgery",
     card: "Breast cancer surgery",
+    alsoKnownAs: ["breast cancer treatment in India", "mastectomy", "lumpectomy"],
     description:
       "Breast cancer surgery in India is typically USD 4,000–7,000 in 2026 for the operation itself. Chemo, radiotherapy and reconstruction are separate plans.",
     answer:
@@ -168,8 +169,8 @@ export const moreProcedures: Procedure[] = [
     specialty: "neurosurgery",
     name: "Brain tumour treatment",
     card: "Brain tumour treatment",
+    alsoKnownAs: ["craniotomy for brain tumour", "brain tumour surgery in India", "craniotomy surgery", "brain tumour surgery"],
     kind: "condition",
-    alsoKnownAs: ["brain tumour surgery"],
     description:
       "Brain tumour surgery in India is typically USD 6,500–10,000 in 2026 for a straightforward craniotomy. ICU time, tumour type and awake mapping change the quote.",
     answer:

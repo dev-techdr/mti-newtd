@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { countryLine, directoryIntro, directoryQuickAnswer } from "@/data/patients/directory";
 import { indiaFares, oneWayLabel, returnLabel } from "@/data/patients/india-fares";
+import { featuredPatientCountries } from "@/data/treatment-nav";
 import { patientCountries } from "@/data/patients/load";
 import { indexableCityRecords } from "@/data/patients/publish";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -45,7 +46,22 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <p key={paragraph} className="mt-4 max-w-3xl">{paragraph}</p>
         ))}
         <p className="mt-4 max-w-3xl">If you do not speak English, ask for an interpreter before you travel. See <Link className="text-primary-ink underline" href="/blog/interpreter-language-help-hospitals-india">interpreters and language help in Indian hospitals</Link>.</p>
-        <h2 className="mt-10">Countries</h2>
+        <h2 className="mt-10">Countries we serve</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPatientCountries.flatMap((slug) => {
+            const record = patientCountries.find((item) => item.slug === slug);
+            if (!record) return [];
+            return [
+              <li key={record.slug}>
+                <Link className="flex h-full flex-col rounded-2xl border border-border bg-card p-4 hover:bg-surface" href={`/patients-from/${record.slug}`}>
+                  <span className="font-semibold text-primary-ink">Patients from {record.name}</span>
+                  <span className="mt-2 text-sm leading-relaxed text-muted">{countryLine(record)}</span>
+                </Link>
+              </li>,
+            ];
+          })}
+        </ul>
+        <h2 className="mt-10">All country guides</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {patientCountries.map((record) => (
             <li key={record.slug} className="rounded-2xl border border-border bg-card p-4">

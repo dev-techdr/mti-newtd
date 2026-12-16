@@ -22,7 +22,8 @@
     "theme": "Switch colour theme",
     "from": "Patients from",
     "assistance": "Medical assistance",
-    "allDestinations": "All destinations"
+    "allDestinations": "All destinations",
+    "ayurveda": "Ayurveda"
   },
   "localeNotice": "",
   "footer": {

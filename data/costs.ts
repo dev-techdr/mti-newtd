@@ -1,4 +1,5 @@
 import { libraryCostRecords } from "./procedures/library";
+import { priorityCostRecords } from "./procedures/priority";
 
 export type CostId = string;
 
@@ -363,12 +364,19 @@ export const costs: readonly (CostRecord & { id: PublishedCostId })[] = [
   { id: "kidney-pancreas-transplant", name: "Kidney and pancreas transplant", india: [45000, 75000], usa: [350000, 600000], uk: [100000, 200000], guide: false, unit: "per transplant" },
 ];
 
-const publishedIds = new Set<string>(costs.map((row) => row.id));
+const publishedIds = new Set<string>([...costs.map((row) => row.id), ...priorityCostRecords.map((row) => row.id)]);
+for (const row of priorityCostRecords) {
+  if (costs.some((item) => item.id === row.id)) throw new Error(`Cost id clash: ${row.id}`);
+}
 for (const row of libraryCostRecords) {
   if (publishedIds.has(row.id)) throw new Error(`Cost id clash: ${row.id}`);
 }
 
-const byId = new Map<string, CostRecord>([...costs.map((row) => [row.id, row] as const), ...libraryCostRecords.map((row) => [row.id, row] as const)]);
+const byId = new Map<string, CostRecord>([
+  ...costs.map((row) => [row.id, row] as const),
+  ...priorityCostRecords.map((row) => [row.id, row] as const),
+  ...libraryCostRecords.map((row) => [row.id, row] as const),
+]);
 
 export function getCost(id: CostId) {
   const row = byId.get(id);

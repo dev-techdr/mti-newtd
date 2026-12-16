@@ -123,6 +123,7 @@ export const transplantProcedures: Procedure[] = [
     specialty: "organ-transplant",
     name: "Bone marrow transplant",
     card: "Bone marrow transplant",
+    alsoKnownAs: ["stem cell transplant", "BMT cost in India"],
     description:
       "Bone marrow transplant in India spans about USD 18,000–40,000 in 2026. Autologous and donor transplants are priced differently and need weeks of stay.",
     answer:

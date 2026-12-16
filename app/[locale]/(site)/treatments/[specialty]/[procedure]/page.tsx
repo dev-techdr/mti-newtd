@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ProcedureArticle } from "@/components/templates/ProcedureArticle";
 import { getProcedure, isLibraryProcedure, procedures } from "@/data/procedures";
 import { routing } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
+import { pageKeywords, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -33,6 +33,7 @@ export async function generateMetadata({
     description: procedure.description,
     index: !isLibraryProcedure(procedure.slug),
     translated: procedure.translated,
+    keywords: pageKeywords(procedure.name, procedure.alsoKnownAs ?? []),
   });
 }
 

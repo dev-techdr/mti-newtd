@@ -9,6 +9,7 @@ export const primaryProcedures: Procedure[] = [
     specialty: "orthopedics",
     name: "Knee replacement surgery",
     card: "Knee replacement",
+    alsoKnownAs: ["unilateral total knee replacement", "total knee replacement", "TKR"],
     description:
       "Knee replacement in India costs about USD 4,500–7,000 per knee in 2026. See stay, implants, recovery and what a written TechDr quote includes.",
     answer:
@@ -99,6 +100,7 @@ export const primaryProcedures: Procedure[] = [
     specialty: "orthopedics",
     name: "Hip replacement surgery",
     card: "Hip replacement",
+    alsoKnownAs: ["unilateral total hip replacement", "total hip replacement", "THR"],
     description:
       "Hip replacement in India is typically USD 5,500–8,000 in 2026. Compare stay, implant choices and recovery with USA and UK ranges before you travel.",
     answer:
@@ -156,6 +158,7 @@ export const primaryProcedures: Procedure[] = [
     specialty: "spine-surgery",
     name: "Spinal fusion surgery",
     card: "Spinal fusion",
+    alsoKnownAs: ["spine fusion surgery", "lumbar fusion"],
     description:
       "Spinal fusion in India is often quoted at USD 6,000–9,500 in 2026. Understand levels, implants, stay and why some back pain is not treated with fusion.",
     answer:
@@ -213,6 +216,7 @@ export const primaryProcedures: Procedure[] = [
     specialty: "bariatric-surgery",
     name: "Sleeve gastrectomy",
     card: "Gastric sleeve",
+    alsoKnownAs: ["weight loss surgery", "bariatric surgery", "surgery for type 2 diabetes"],
     description:
       "Sleeve gastrectomy in India is typically USD 5,000–7,000 in 2026. Read who qualifies, what is excluded, and how diet and follow-up work after you fly home.",
     answer:
