@@ -1,4 +1,4 @@
-Patient-page readiness 2026-12-15
+Patient-page readiness 2026-12-16
 Country hubs built: 71. Indexable: 0.
 Country × treatment built: 0 of 1065.
 Source cities built: 0. Question pages built: 0.
