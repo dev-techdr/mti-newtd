@@ -38,7 +38,6 @@ export function guideGraph(input: {
     url: input.url,
     name: input.name,
     description: input.description,
-    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] },
   };
   if (input.reviewed !== false) page.lastReviewed = input.updated;
   if (input.audience) {

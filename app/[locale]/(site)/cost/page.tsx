@@ -42,7 +42,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               name: "Treatment costs in India",
               url: absoluteUrl(locale, "/cost"),
               description: answer,
-              speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] },
               publisher: { "@id": `${site.url}/#organization` },
             },
             {

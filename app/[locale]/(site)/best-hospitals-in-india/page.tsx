@@ -9,7 +9,7 @@ import { faqList } from "@/lib/schema";
 import { absoluteUrl, pageKeywords, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const title = "Best hospitals in India for international patients";
+const title = "How to choose a hospital in India";
 const answer =
   "The useful hospital in India is the accredited unit whose written plan matches your scans. TechDr does not publish a ranking of individual doctors. Ask for NABH or JCI accreditation, the implant or drug by name, and English notes your doctor at home can use.";
 
@@ -23,15 +23,15 @@ const checks = [
 
 const faqs = [
   {
-    question: "Who is the best doctor in India for my operation?",
+    question: "Who is the right doctor in India for my operation?",
     answer: "TechDr does not rank or name individual surgeons. A useful file names the operation, the hospital accreditation, and the experience of that unit with your specific problem. A webpage list of top doctors is not a medical opinion.",
   },
   {
-    question: "Which is the best hospital for bypass surgery in India?",
+    question: "Which hospital should I use for bypass surgery in India?",
     answer: "The right unit is the one whose heart team has read your angiogram and written the graft plan. Delhi NCR, Mumbai, Chennai, Hyderabad, Bengaluru and Kolkata all have accredited cardiac centres. The city follows the plan.",
   },
   {
-    question: "Which is the best kidney transplant hospital?",
+    question: "Which kidney transplant hospital should I use?",
     answer: "Start with a lawful donor and authorisation-committee approval. A famous hospital name does not replace that. Paid donation is refused. Read the kidney transplant guide before anyone looks for a donor.",
   },
   {
@@ -49,16 +49,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({
     locale,
     path: "/best-hospitals-in-india",
-    title: "Best hospitals in India | How TechDr chooses | TechDr",
+    title: "How to choose a hospital in India | TechDr",
     description: answer,
-    keywords: pageKeywords("best hospitals in India", [
-      "top doctors in India",
-      "best hospital for bypass surgery in India",
-      "best kidney transplant hospital in India",
-      "best hospital for neurosurgery in India",
-      "best spine surgery hospital in India",
-      "best orthopedic hospital in Bangalore",
-      "how to choose a hospital in India",
+    keywords: pageKeywords("how to choose a hospital in India", [
+      "accredited hospitals in India",
+      "hospital for bypass surgery in India",
+      "kidney transplant hospital in India",
+      "hospital for neurosurgery in India",
+      "spine surgery hospital in India",
+      "orthopedic hospital in Bangalore",
+      "NABH and JCI hospitals",
     ]),
   });
 }
@@ -77,7 +77,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               name: title,
               url: absoluteUrl(locale, "/best-hospitals-in-india"),
               description: answer,
-              speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] },
               publisher: { "@id": `${site.url}/#organization` },
             },
             faqList(faqs),
@@ -93,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <AnswerBox>{answer}</AnswerBox>
             </div>
             <p className="mt-4 max-w-3xl">
-              People search for the best bypass surgeon, the best spine hospital, the best orthopaedic doctor in Bengaluru, and the best neurosurgery unit. Those phrases describe a wish for safety. They do not describe a league table TechDr can honestly publish. We coordinate care at accredited partner hospitals. We do not sell a celebrity name.
+              People search for a named bypass surgeon, a spine hospital, an orthopaedic doctor in Bengaluru, and a neurosurgery unit. Those phrases describe a wish for safety. They do not describe a league table TechDr can honestly publish. We coordinate care at accredited partner hospitals. We do not sell a celebrity name.
             </p>
             <h2 className="mt-10">What to check before you fly</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">

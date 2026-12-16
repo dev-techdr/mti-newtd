@@ -86,7 +86,7 @@ async function SpecialtyPage({ params }: SpecialtyParams) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "MedicalWebPage", name: specialty.name, url, lastReviewed: site.updated, speakable: { "@type": "SpeakableSpecification", cssSelector: ["#quick-answer"] } },
+          { "@type": "MedicalWebPage", name: specialty.name, url, lastReviewed: site.updated },
           { "@type": "ItemList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.label, url: absoluteUrl(locale, procedurePath(item.procedure)) })) },
           faqList(specialty.faqs),
         ],
