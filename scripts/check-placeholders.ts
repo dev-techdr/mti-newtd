@@ -20,7 +20,7 @@ const patterns: { label: string; re: RegExp }[] = [
   { label: "best", re: /\bbest\b(?!-)/i },
   { label: "No.1", re: /No\.1/i },
   { label: "guaranteed", re: /\bguaranteed\b/i },
-  { label: "100%", re: /(?<![\w.[("'])100%/ },
+  { label: "100%", re: /(?<![\w.[("':])100%(?![)};{])/ },
 ];
 
 type Hit = { file: string; line: number; label: string; text: string };
