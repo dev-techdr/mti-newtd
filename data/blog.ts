@@ -439,9 +439,23 @@ const allPosts = [
     category: "Planning",
     excerpt: "Get the plan, the risks, the inclusions and the follow-up in writing before you pay.",
   },
+  {
+    slug: "surgery-day-after-arrival-uk-patients",
+    title: "Surgery in India the day after you arrive: a guide for UK patients",
+    description:
+      "How UK patients can plan hip or knee surgery in India for the day after landing, which tests happen on arrival, and when the team will wait.",
+    date: "2026-12-15",
+    updated: "2026-12-15",
+    category: "Planning",
+    excerpt: "A next-morning hip or knee is a written plan plus clearance after you land, not a promise on the ticket.",
+  },
 ] as const;
 
 export const patientGuides = [
+  {
+    slug: "surgery-day-after-arrival-uk-patients",
+    summary: "How UK patients can plan a primary hip or knee replacement for the morning after landing, and when the surgeon will wait.",
+  },
   {
     slug: "plan-treatment-in-india-from-abroad",
     summary: "A 10-step checklist for international patients: reports, written opinions, the e-Medical visa, a stay near the hospital and the flight home.",

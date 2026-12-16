@@ -525,7 +525,7 @@ export function UkLanding({ turnstileSiteKey }: { turnstileSiteKey: string }) {
               </details>
               <details>
                 <summary>Can surgery take place within one day of arrival?</summary>
-                <p>Not as a guarantee. The timing depends on your medical records, in-person assessment, investigations, fitness for surgery, hospital availability and the surgeon&apos;s clearance. Do not book travel until the hospital confirms the plan.</p>
+                <p>Not as a guarantee. For a planned hip or knee replacement, hospitals can aim for the morning after you land when your records were reviewed before the flight and the surgeon clears you in person. The timing still depends on your medical records, in-person assessment, investigations, fitness for surgery, hospital availability and the surgeon&apos;s clearance. Read the <Link href="/blog/surgery-day-after-arrival-uk-patients">guide for UK patients</Link>. Do not book travel until the hospital confirms the plan.</p>
               </details>
               <details>
                 <summary>Do I need to send medical reports?</summary>
